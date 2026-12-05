@@ -3,6 +3,11 @@
 把作者的原始订阅抓下来，按规则删掉磁力/网盘/短剧/动漫聚合/擦边站，再发布成**固定地址**。
 配好一次，之后每天自动跑，TVBox 里那个地址永远不用换。
 
+> **本仓库订阅地址（TVBox 填这个）**
+> ```
+> https://cdn.jsdelivr.net/gh/2Eason-Lee/family-tv@main/easytv.json
+> ```
+
 ---
 
 ## 一、先说清楚它解决什么
@@ -62,12 +67,12 @@
 
 **1）GitHub raw（能通但国内有时慢）**
 ```
-https://raw.githubusercontent.com/你的用户名/family-tv/main/easytv.json
+https://raw.githubusercontent.com/2Eason-Lee/family-tv/main/easytv.json
 ```
 
 **2）jsDelivr 加速（国内快，推荐）**
 ```
-https://cdn.jsdelivr.net/gh/你的用户名/family-tv@main/easytv.json
+https://cdn.jsdelivr.net/gh/2Eason-Lee/family-tv@main/easytv.json
 ```
 jsDelivr 会缓存约 12 小时，所以它比仓库里的版本最多晚半天，对看剧没影响。
 
