@@ -1,0 +1,41 @@
+name: 更新家庭版订阅
+
+on:
+  schedule:
+    # 每天北京时间 10:00（UTC 02:00）跑一次
+    - cron: "0 2 * * *"
+  workflow_dispatch:   # 也能在网页上手动点一下就跑
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-sub
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: 抓取上游并裁剪
+        run: python scripts/build.py
+
+      - name: 有变化就提交
+        run: |
+          git config user.name  "auto-update-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -n "$(git status --porcelain easytv.json)" ]; then
+            git add easytv.json
+            git commit -m "自动更新 $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push
+          else
+            echo "内容无变化，跳过提交"
+          fi
